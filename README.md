@@ -1,8 +1,37 @@
 # processo-pdf-grok
 
-Analisa um **processo integral em PDF**: confere a sequência das folhas e os IDs do PJe (`Num.`/`ID`), monta o índice das peças e pede à API do Grok um resumo que cita página e ID.
+[![CI](https://github.com/carvalhoalves-commits/processo-pdf-grok/actions/workflows/ci.yml/badge.svg)](https://github.com/carvalhoalves-commits/processo-pdf-grok/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) ![Built with Grok](https://img.shields.io/badge/built%20with-Grok%20(xAI)-black)
 
-*A Python 3 CLI and library that checks page order and PJe document IDs in a full Brazilian case-file PDF, builds a pleading index, and optionally summarizes the file with the Grok API, citing IDs and pages.*
+**Audits a full Brazilian court case file (PDF from PJe): checks page order and document IDs, builds an index of pleadings, and summarizes it with the Grok API, citing ID and page for every point.**
+
+### The problem
+Appeals to Brazil's higher courts start with reading the whole case file: often a 1,000+ page PDF exported from PJe. Pages go missing, get duplicated or arrive out of order, scans are unreadable, and every statement in a brief must cite the exact document ID and page. Doing this by hand takes hours and errors are costly.
+
+### What it does
+1. Extracts text per page (`pypdf`, falling back to `pdftotext`, with **optional Tesseract OCR** for scanned pages).
+2. Reads PJe footers (`Num. 12345678 - Pág. 2`) and flags **blank/illegible pages, pages without ID, gaps, duplicates, out-of-order pages and repeated content** within each document.
+3. Builds an **index of pleadings** (complaint, defense, decision, judgment, appellate ruling…) with a confidence score; low confidence stays *undetermined* instead of guessing.
+4. **Grok summary** via the xAI API (`grok-4.7`) using **Structured Outputs** (`response_format` with a JSON Schema), where every point must cite `ID …, p. …, PDF p. …`. Grok can also classify only the pleadings the local rules could not identify. A `--mock` mode runs without a key.
+
+### Try it in 30 seconds (no API key needed)
+```bash
+git clone https://github.com/carvalhoalves-commits/processo-pdf-grok.git && cd processo-pdf-grok
+python -m pip install -e ".[dev]"
+processo-pdf-grok examples/processo-ficticio.pdf --mock
+# with a key: export XAI_API_KEY=... && processo-pdf-grok examples/processo-ficticio.pdf --resumo
+```
+The sample PDF is fully fictitious (18 pages with a planted gap, a blank page and a duplicated judgment). Full report: [`examples/output/processo-ficticio-relatorio.txt`](examples/output/processo-ficticio-relatorio.txt) · [JSON](examples/output/processo-ficticio-relatorio.json)
+
+### Built with Grok
+Designed, coded, tested and documented together with Grok (Grok Bot), mirroring how a higher-courts appellate practice actually reviews case files.
+
+> The lawyer always checks the original PDF. Full documentation in Portuguese below.
+
+---
+
+## Português
+
+Analisa um **processo integral em PDF**: confere a sequência das folhas e os IDs do PJe (`Num.`/`ID`), monta o índice das peças e pede à API do Grok um resumo que cita página e ID.
 
 **Feito com Grok.**
 
@@ -118,6 +147,6 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-A CI do GitHub Actions instala o Tesseract em português e roda o `pytest` em Python 3.11 e 3.13, offline, sem chave da API.
+A CI do GitHub Actions instala o Tesseract em português e roda o `pytest` em Python 3.10, 3.11 e 3.13, offline, sem chave da API.
 
 Licença: [MIT](LICENSE). Autor: Rafael Carvalho-Alves.

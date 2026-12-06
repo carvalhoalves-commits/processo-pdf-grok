@@ -1,0 +1,98 @@
+ANÁLISE DE PROCESSO INTEGRAL EM PDF
+Arquivo: examples/processo-ficticio.pdf
+Páginas do PDF: 18
+Método: lê o texto de cada página, o rodapé do PJe (Num./ID e Pág.), confere a sequência das folhas, monta o índice das peças e cita no formato «ID …, p. …, PDF p. …». O advogado sempre confere.
+
+1. VERIFICAÇÃO DE PÁGINAS
+- [sem_id] PDF p. 1 não traz identificação PJe (Num./ID).
+- [sem_id] PDF p. 2 não traz identificação PJe (Num./ID).
+- [em_branco] ID 88001000, p. 1, PDF p. 9 parece em branco (pouco ou nenhum texto). Se for digitalização, sugere-se OCR.
+- [ilegivel] ID 88001003, p. 2, PDF p. 11 tem pouco texto extraível (36 caracteres). Sugere-se OCR.
+- [lacuna] ID 88001002: lacuna na paginação do documento (p. 3 ausente entre p. 1 e p. 4).
+- [duplicata_numeracao] ID 88001006, p. 1 aparece mais de uma vez (PDF p. 14, PDF p. 15).
+- [conteudo_duplicado] Conteúdo exatamente repetido em ID 88001006, p. 1, PDF p. 14, ID 88001006, p. 1, PDF p. 15.
+
+2. ÍNDICE DAS PEÇAS
+- Indeterminado — sem Num./ID; PDF pp. 1-2
+  Título: PROCESSO FICTÍCIO — EXEMPLO
+  Confiança: 0.12
+- Petição inicial — Num. 88001001; ID 88001001, pp. 1-3, PDF pp. 3-5
+  Título: fls. 1 — início da petição inicial de demonstração.
+  Confiança: 1.00
+  Assinado: USUÁRIO FICTÍCIO - 15/03/2024 10:00:00
+- Contestação — Num. 88001002; ID 88001002, pp. 1-4, PDF pp. 6-8
+  Título: Empresa Exemplo Ltda. apresenta contestação nos autos fictícios.
+  Confiança: 1.00
+  Assinado: ADVOGADO FICTÍCIO - 20/04/2024 11:00:00
+- Indeterminado — Num. 88001000; ID 88001000, p. 1, PDF p. 9
+  Título: Num. 88001000 - Pág. 1 Documento id 88001000
+  Confiança: 0.00
+- Réplica — Num. 88001003; ID 88001003, pp. 1-2, PDF pp. 10-11
+  Título: O autor apresenta réplica à contestação, em caráter exclusivamente
+  Confiança: 1.00
+  Assinado: USUÁRIO FICTÍCIO - 15/03/2024 10:00:00
+- Procuração — Num. 88001004; ID 88001004, p. 1, PDF p. 12
+  Confiança: 0.97
+  Assinado: FULANO DE TAL - 10/03/2024 09:00:00
+- Decisão — Num. 88001005; ID 88001005, p. 1, PDF p. 13
+  Título: Decisão interlocutória fictícia. Defere-se a produção de prova
+  Confiança: 1.00
+  Assinado: JUÍZO FICTÍCIO - 02/05/2024 16:00:00
+- Sentença — Num. 88001006; ID 88001006, p. 1, PDF pp. 14-15
+  Título: Sentença fictícia. Julga-se procedente em parte o pedido de
+  Confiança: 1.00
+  Assinado: JUÍZO FICTÍCIO - 10/06/2024 17:00:00
+- Acórdão — Num. 88001007; ID 88001007, p. 1, PDF p. 16
+  Título: Acórdão fictício. Nega-se provimento ao recurso igualmente fictício.
+  Confiança: 1.00
+  Assinado: RELATOR FICTÍCIO - 01/09/2024 14:00:00
+- Intimação — Num. 88001008; ID 88001008, p. 1, PDF p. 17
+  Título: Intimação fictícia às partes do teor do acórdão, para fins de teste.
+  Confiança: 1.00
+  Assinado: SERVENTUÁRIO FICTÍCIO - 05/09/2024 09:30:00
+- Certidão — Num. 88001009; ID 88001009, p. 1, PDF p. 18
+  Título: Certidão fictícia de trânsito em julgado, lavrada só para o exemplo.
+  Confiança: 1.00
+  Assinado: SERVENTUÁRIO FICTÍCIO - 01/10/2024 11:00:00
+
+3. RESUMO (Grok)
+Processo fictício de exemplo com 18 páginas e 11 peças: indeterminado (sem ID PJe, PDF pp. 1-2); petição inicial (Num. 88001001, ID 88001001, pp. 1-3, PDF pp. 3-5); contestação (Num. 88001002, ID 88001002, pp. 1-4, PDF pp. 6-8); indeterminado (Num. 88001000, ID 88001000, p. 1, PDF p. 9); réplica (Num. 88001003, ID 88001003, pp. 1-2, PDF pp. 10-11); procuração (Num. 88001004, ID 88001004, p. 1, PDF p. 12); decisão (Num. 88001005, ID 88001005, p. 1, PDF p. 13); sentença (Num. 88001006, ID 88001006, p. 1, PDF pp. 14-15); acórdão (Num. 88001007, ID 88001007, p. 1, PDF p. 16); intimação (Num. 88001008, ID 88001008, p. 1, PDF p. 17); certidão (Num. 88001009, ID 88001009, p. 1, PDF p. 18). O advogado sempre confere.
+
+Pontos com citação:
+- Indeterminado no PDF (PROCESSO FICTÍCIO — EXEMPLO). (PDF p. 1)
+- Petição inicial no PDF (fls. 1 — início da petição inicial de demonstração.). (ID 88001001, p. 1, PDF p. 3)
+- Contestação no PDF (Empresa Exemplo Ltda. apresenta contestação nos autos fictícios.). (ID 88001002, p. 1, PDF p. 6)
+- Indeterminado no PDF (Num. 88001000 - Pág. 1 Documento id 88001000). (ID 88001000, p. 1, PDF p. 9)
+- Réplica no PDF (O autor apresenta réplica à contestação, em caráter exclusivamente). (ID 88001003, p. 1, PDF p. 10)
+- Procuração no PDF (PROCURAÇÃO). (ID 88001004, p. 1, PDF p. 12)
+- Decisão no PDF (Decisão interlocutória fictícia. Defere-se a produção de prova). (ID 88001005, p. 1, PDF p. 13)
+- Sentença no PDF (Sentença fictícia. Julga-se procedente em parte o pedido de). (ID 88001006, p. 1, PDF p. 14)
+- Acórdão no PDF (Acórdão fictício. Nega-se provimento ao recurso igualmente fictício.). (ID 88001007, p. 1, PDF p. 16)
+- Intimação no PDF (Intimação fictícia às partes do teor do acórdão, para fins de teste.). (ID 88001008, p. 1, PDF p. 17)
+- Certidão no PDF (Certidão fictícia de trânsito em julgado, lavrada só para o exemplo.). (ID 88001009, p. 1, PDF p. 18)
+
+Índice devolvido pelo Grok (JSON Schema):
+- indeterminado: PDF pp. 1-2
+- petição inicial: ID 88001001, pp. 1-3, PDF pp. 3-5
+- contestação: ID 88001002, pp. 1-4, PDF pp. 6-8
+- indeterminado: ID 88001000, p. 1, PDF p. 9
+- réplica: ID 88001003, pp. 1-2, PDF pp. 10-11
+- procuração: ID 88001004, p. 1, PDF p. 12
+- decisão: ID 88001005, p. 1, PDF p. 13
+- sentença: ID 88001006, p. 1, PDF pp. 14-15
+- acórdão: ID 88001007, p. 1, PDF p. 16
+- intimação: ID 88001008, p. 1, PDF p. 17
+- certidão: ID 88001009, p. 1, PDF p. 18
+
+4. AVISOS
+- O advogado sempre confere o PDF original e este relatório.
+- Atenção à LGPD: um processo integral contém dados pessoais. Rode a análise em ambiente controlado e só envie trechos à API do Grok se houver base legal e minimização adequadas.
+- PDF p. 1 não traz identificação PJe (Num./ID).
+- PDF p. 2 não traz identificação PJe (Num./ID).
+- ID 88001000, p. 1, PDF p. 9 parece em branco (pouco ou nenhum texto). Se for digitalização, sugere-se OCR.
+- ID 88001003, p. 2, PDF p. 11 tem pouco texto extraível (36 caracteres). Sugere-se OCR.
+- ID 88001002: lacuna na paginação do documento (p. 3 ausente entre p. 1 e p. 4).
+- ID 88001006, p. 1 aparece mais de uma vez (PDF p. 14, PDF p. 15).
+- Conteúdo exatamente repetido em ID 88001006, p. 1, PDF p. 14, ID 88001006, p. 1, PDF p. 15.
+- Modo offline (--mock): este resumo não passou pela API do Grok.
+- O advogado sempre confere.

@@ -1,0 +1,718 @@
+{
+  "arquivo": "examples/processo-ficticio.pdf",
+  "total_paginas": 18,
+  "paginas": [
+    {
+      "pagina_pdf": 1,
+      "id_documento": null,
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": [
+        1,
+        18
+      ],
+      "assinado": null,
+      "rotulo_pje": null,
+      "caracteres_uteis": 235,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "PDF p. 1"
+    },
+    {
+      "pagina_pdf": 2,
+      "id_documento": null,
+      "pagina_documento": 2,
+      "folha": null,
+      "pagina_de": [
+        2,
+        18
+      ],
+      "assinado": null,
+      "rotulo_pje": null,
+      "caracteres_uteis": 185,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "PDF p. 2"
+    },
+    {
+      "pagina_pdf": 3,
+      "id_documento": "88001001",
+      "pagina_documento": 1,
+      "folha": 1,
+      "pagina_de": null,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 206,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001001, p. 1, PDF p. 3"
+    },
+    {
+      "pagina_pdf": 4,
+      "id_documento": "88001001",
+      "pagina_documento": 2,
+      "folha": 2,
+      "pagina_de": null,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 159,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001001, p. 2, PDF p. 4"
+    },
+    {
+      "pagina_pdf": 5,
+      "id_documento": "88001001",
+      "pagina_documento": 3,
+      "folha": 3,
+      "pagina_de": null,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 132,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001001, p. 3, PDF p. 5"
+    },
+    {
+      "pagina_pdf": 6,
+      "id_documento": "88001002",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": [
+        1,
+        4
+      ],
+      "assinado": "ADVOGADO FICTÍCIO - 20/04/2024 11:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 178,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001002, p. 1, PDF p. 6"
+    },
+    {
+      "pagina_pdf": 7,
+      "id_documento": "88001002",
+      "pagina_documento": 2,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "ADVOGADO FICTÍCIO - 20/04/2024 11:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 100,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001002, p. 2, PDF p. 7"
+    },
+    {
+      "pagina_pdf": 8,
+      "id_documento": "88001002",
+      "pagina_documento": 4,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "ADVOGADO FICTÍCIO - 20/04/2024 11:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 123,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001002, p. 4, PDF p. 8"
+    },
+    {
+      "pagina_pdf": 9,
+      "id_documento": "88001000",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": null,
+      "rotulo_pje": null,
+      "caracteres_uteis": 0,
+      "origem": "pypdf",
+      "em_branco": true,
+      "ilegivel": false,
+      "citacao": "ID 88001000, p. 1, PDF p. 9"
+    },
+    {
+      "pagina_pdf": 10,
+      "id_documento": "88001003",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 107,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001003, p. 1, PDF p. 10"
+    },
+    {
+      "pagina_pdf": 11,
+      "id_documento": "88001003",
+      "pagina_documento": 2,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 36,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": true,
+      "citacao": "ID 88001003, p. 2, PDF p. 11"
+    },
+    {
+      "pagina_pdf": 12,
+      "id_documento": "88001004",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "FULANO DE TAL - 10/03/2024 09:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 95,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001004, p. 1, PDF p. 12"
+    },
+    {
+      "pagina_pdf": 13,
+      "id_documento": "88001005",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "JUÍZO FICTÍCIO - 02/05/2024 16:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 110,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001005, p. 1, PDF p. 13"
+    },
+    {
+      "pagina_pdf": 14,
+      "id_documento": "88001006",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "JUÍZO FICTÍCIO - 10/06/2024 17:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 156,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001006, p. 1, PDF p. 14"
+    },
+    {
+      "pagina_pdf": 15,
+      "id_documento": "88001006",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "JUÍZO FICTÍCIO - 10/06/2024 17:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 156,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001006, p. 1, PDF p. 15"
+    },
+    {
+      "pagina_pdf": 16,
+      "id_documento": "88001007",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "RELATOR FICTÍCIO - 01/09/2024 14:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 102,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001007, p. 1, PDF p. 16"
+    },
+    {
+      "pagina_pdf": 17,
+      "id_documento": "88001008",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "SERVENTUÁRIO FICTÍCIO - 05/09/2024 09:30:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 66,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001008, p. 1, PDF p. 17"
+    },
+    {
+      "pagina_pdf": 18,
+      "id_documento": "88001009",
+      "pagina_documento": 1,
+      "folha": null,
+      "pagina_de": null,
+      "assinado": "SERVENTUÁRIO FICTÍCIO - 01/10/2024 11:00:00",
+      "rotulo_pje": null,
+      "caracteres_uteis": 96,
+      "origem": "pypdf",
+      "em_branco": false,
+      "ilegivel": false,
+      "citacao": "ID 88001009, p. 1, PDF p. 18"
+    }
+  ],
+  "verificacao": [
+    {
+      "tipo": "sem_id",
+      "mensagem": "PDF p. 1 não traz identificação PJe (Num./ID).",
+      "paginas_pdf": [
+        1
+      ],
+      "id_documento": null,
+      "paginas_documento": []
+    },
+    {
+      "tipo": "sem_id",
+      "mensagem": "PDF p. 2 não traz identificação PJe (Num./ID).",
+      "paginas_pdf": [
+        2
+      ],
+      "id_documento": null,
+      "paginas_documento": []
+    },
+    {
+      "tipo": "em_branco",
+      "mensagem": "ID 88001000, p. 1, PDF p. 9 parece em branco (pouco ou nenhum texto). Se for digitalização, sugere-se OCR.",
+      "paginas_pdf": [
+        9
+      ],
+      "id_documento": "88001000",
+      "paginas_documento": [
+        1
+      ]
+    },
+    {
+      "tipo": "ilegivel",
+      "mensagem": "ID 88001003, p. 2, PDF p. 11 tem pouco texto extraível (36 caracteres). Sugere-se OCR.",
+      "paginas_pdf": [
+        11
+      ],
+      "id_documento": "88001003",
+      "paginas_documento": [
+        2
+      ]
+    },
+    {
+      "tipo": "lacuna",
+      "mensagem": "ID 88001002: lacuna na paginação do documento (p. 3 ausente entre p. 1 e p. 4).",
+      "paginas_pdf": [
+        6,
+        7,
+        8
+      ],
+      "id_documento": "88001002",
+      "paginas_documento": [
+        3
+      ]
+    },
+    {
+      "tipo": "duplicata_numeracao",
+      "mensagem": "ID 88001006, p. 1 aparece mais de uma vez (PDF p. 14, PDF p. 15).",
+      "paginas_pdf": [
+        14,
+        15
+      ],
+      "id_documento": "88001006",
+      "paginas_documento": [
+        1
+      ]
+    },
+    {
+      "tipo": "conteudo_duplicado",
+      "mensagem": "Conteúdo exatamente repetido em ID 88001006, p. 1, PDF p. 14, ID 88001006, p. 1, PDF p. 15.",
+      "paginas_pdf": [
+        14,
+        15
+      ],
+      "id_documento": "88001006",
+      "paginas_documento": []
+    }
+  ],
+  "indice": [
+    {
+      "tipo": "indeterminado",
+      "titulo": "PROCESSO FICTÍCIO — EXEMPLO",
+      "id_documento": null,
+      "pagina_pdf_inicio": 1,
+      "pagina_pdf_fim": 2,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 2,
+      "assinado": null,
+      "confianca": 0.12,
+      "rotulo_pje": null,
+      "citacao": "PDF pp. 1-2"
+    },
+    {
+      "tipo": "petição inicial",
+      "titulo": "fls. 1 — início da petição inicial de demonstração.",
+      "id_documento": "88001001",
+      "pagina_pdf_inicio": 3,
+      "pagina_pdf_fim": 5,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 3,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001001, pp. 1-3, PDF pp. 3-5"
+    },
+    {
+      "tipo": "contestação",
+      "titulo": "Empresa Exemplo Ltda. apresenta contestação nos autos fictícios.",
+      "id_documento": "88001002",
+      "pagina_pdf_inicio": 6,
+      "pagina_pdf_fim": 8,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 4,
+      "assinado": "ADVOGADO FICTÍCIO - 20/04/2024 11:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001002, pp. 1-4, PDF pp. 6-8"
+    },
+    {
+      "tipo": "indeterminado",
+      "titulo": "Num. 88001000 - Pág. 1 Documento id 88001000",
+      "id_documento": "88001000",
+      "pagina_pdf_inicio": 9,
+      "pagina_pdf_fim": 9,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": null,
+      "confianca": 0.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001000, p. 1, PDF p. 9"
+    },
+    {
+      "tipo": "réplica",
+      "titulo": "O autor apresenta réplica à contestação, em caráter exclusivamente",
+      "id_documento": "88001003",
+      "pagina_pdf_inicio": 10,
+      "pagina_pdf_fim": 11,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 2,
+      "assinado": "USUÁRIO FICTÍCIO - 15/03/2024 10:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001003, pp. 1-2, PDF pp. 10-11"
+    },
+    {
+      "tipo": "procuração",
+      "titulo": "PROCURAÇÃO",
+      "id_documento": "88001004",
+      "pagina_pdf_inicio": 12,
+      "pagina_pdf_fim": 12,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": "FULANO DE TAL - 10/03/2024 09:00:00",
+      "confianca": 0.97,
+      "rotulo_pje": null,
+      "citacao": "ID 88001004, p. 1, PDF p. 12"
+    },
+    {
+      "tipo": "decisão",
+      "titulo": "Decisão interlocutória fictícia. Defere-se a produção de prova",
+      "id_documento": "88001005",
+      "pagina_pdf_inicio": 13,
+      "pagina_pdf_fim": 13,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": "JUÍZO FICTÍCIO - 02/05/2024 16:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001005, p. 1, PDF p. 13"
+    },
+    {
+      "tipo": "sentença",
+      "titulo": "Sentença fictícia. Julga-se procedente em parte o pedido de",
+      "id_documento": "88001006",
+      "pagina_pdf_inicio": 14,
+      "pagina_pdf_fim": 15,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": "JUÍZO FICTÍCIO - 10/06/2024 17:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001006, p. 1, PDF pp. 14-15"
+    },
+    {
+      "tipo": "acórdão",
+      "titulo": "Acórdão fictício. Nega-se provimento ao recurso igualmente fictício.",
+      "id_documento": "88001007",
+      "pagina_pdf_inicio": 16,
+      "pagina_pdf_fim": 16,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": "RELATOR FICTÍCIO - 01/09/2024 14:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001007, p. 1, PDF p. 16"
+    },
+    {
+      "tipo": "intimação",
+      "titulo": "Intimação fictícia às partes do teor do acórdão, para fins de teste.",
+      "id_documento": "88001008",
+      "pagina_pdf_inicio": 17,
+      "pagina_pdf_fim": 17,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": "SERVENTUÁRIO FICTÍCIO - 05/09/2024 09:30:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001008, p. 1, PDF p. 17"
+    },
+    {
+      "tipo": "certidão",
+      "titulo": "Certidão fictícia de trânsito em julgado, lavrada só para o exemplo.",
+      "id_documento": "88001009",
+      "pagina_pdf_inicio": 18,
+      "pagina_pdf_fim": 18,
+      "pagina_documento_inicio": 1,
+      "pagina_documento_fim": 1,
+      "assinado": "SERVENTUÁRIO FICTÍCIO - 01/10/2024 11:00:00",
+      "confianca": 1.0,
+      "rotulo_pje": null,
+      "citacao": "ID 88001009, p. 1, PDF p. 18"
+    }
+  ],
+  "resumo": {
+    "resumo": "Processo fictício de exemplo com 18 páginas e 11 peças: indeterminado (sem ID PJe, PDF pp. 1-2); petição inicial (Num. 88001001, ID 88001001, pp. 1-3, PDF pp. 3-5); contestação (Num. 88001002, ID 88001002, pp. 1-4, PDF pp. 6-8); indeterminado (Num. 88001000, ID 88001000, p. 1, PDF p. 9); réplica (Num. 88001003, ID 88001003, pp. 1-2, PDF pp. 10-11); procuração (Num. 88001004, ID 88001004, p. 1, PDF p. 12); decisão (Num. 88001005, ID 88001005, p. 1, PDF p. 13); sentença (Num. 88001006, ID 88001006, p. 1, PDF pp. 14-15); acórdão (Num. 88001007, ID 88001007, p. 1, PDF p. 16); intimação (Num. 88001008, ID 88001008, p. 1, PDF p. 17); certidão (Num. 88001009, ID 88001009, p. 1, PDF p. 18). O advogado sempre confere.",
+    "pontos": [
+      {
+        "texto": "Indeterminado no PDF (PROCESSO FICTÍCIO — EXEMPLO).",
+        "id_documento": null,
+        "pagina_documento": 1,
+        "pagina_pdf": 1,
+        "citacao": "PDF p. 1"
+      },
+      {
+        "texto": "Petição inicial no PDF (fls. 1 — início da petição inicial de demonstração.).",
+        "id_documento": "88001001",
+        "pagina_documento": 1,
+        "pagina_pdf": 3,
+        "citacao": "ID 88001001, p. 1, PDF p. 3"
+      },
+      {
+        "texto": "Contestação no PDF (Empresa Exemplo Ltda. apresenta contestação nos autos fictícios.).",
+        "id_documento": "88001002",
+        "pagina_documento": 1,
+        "pagina_pdf": 6,
+        "citacao": "ID 88001002, p. 1, PDF p. 6"
+      },
+      {
+        "texto": "Indeterminado no PDF (Num. 88001000 - Pág. 1 Documento id 88001000).",
+        "id_documento": "88001000",
+        "pagina_documento": 1,
+        "pagina_pdf": 9,
+        "citacao": "ID 88001000, p. 1, PDF p. 9"
+      },
+      {
+        "texto": "Réplica no PDF (O autor apresenta réplica à contestação, em caráter exclusivamente).",
+        "id_documento": "88001003",
+        "pagina_documento": 1,
+        "pagina_pdf": 10,
+        "citacao": "ID 88001003, p. 1, PDF p. 10"
+      },
+      {
+        "texto": "Procuração no PDF (PROCURAÇÃO).",
+        "id_documento": "88001004",
+        "pagina_documento": 1,
+        "pagina_pdf": 12,
+        "citacao": "ID 88001004, p. 1, PDF p. 12"
+      },
+      {
+        "texto": "Decisão no PDF (Decisão interlocutória fictícia. Defere-se a produção de prova).",
+        "id_documento": "88001005",
+        "pagina_documento": 1,
+        "pagina_pdf": 13,
+        "citacao": "ID 88001005, p. 1, PDF p. 13"
+      },
+      {
+        "texto": "Sentença no PDF (Sentença fictícia. Julga-se procedente em parte o pedido de).",
+        "id_documento": "88001006",
+        "pagina_documento": 1,
+        "pagina_pdf": 14,
+        "citacao": "ID 88001006, p. 1, PDF p. 14"
+      },
+      {
+        "texto": "Acórdão no PDF (Acórdão fictício. Nega-se provimento ao recurso igualmente fictício.).",
+        "id_documento": "88001007",
+        "pagina_documento": 1,
+        "pagina_pdf": 16,
+        "citacao": "ID 88001007, p. 1, PDF p. 16"
+      },
+      {
+        "texto": "Intimação no PDF (Intimação fictícia às partes do teor do acórdão, para fins de teste.).",
+        "id_documento": "88001008",
+        "pagina_documento": 1,
+        "pagina_pdf": 17,
+        "citacao": "ID 88001008, p. 1, PDF p. 17"
+      },
+      {
+        "texto": "Certidão no PDF (Certidão fictícia de trânsito em julgado, lavrada só para o exemplo.).",
+        "id_documento": "88001009",
+        "pagina_documento": 1,
+        "pagina_pdf": 18,
+        "citacao": "ID 88001009, p. 1, PDF p. 18"
+      }
+    ],
+    "indice": [
+      {
+        "tipo": "indeterminado",
+        "titulo": "PROCESSO FICTÍCIO — EXEMPLO",
+        "id_documento": null,
+        "pagina_pdf_inicio": 1,
+        "pagina_pdf_fim": 2,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 2,
+        "citacao": "PDF pp. 1-2",
+        "confianca": 0.12
+      },
+      {
+        "tipo": "petição inicial",
+        "titulo": "fls. 1 — início da petição inicial de demonstração.",
+        "id_documento": "88001001",
+        "pagina_pdf_inicio": 3,
+        "pagina_pdf_fim": 5,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 3,
+        "citacao": "ID 88001001, pp. 1-3, PDF pp. 3-5",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "contestação",
+        "titulo": "Empresa Exemplo Ltda. apresenta contestação nos autos fictícios.",
+        "id_documento": "88001002",
+        "pagina_pdf_inicio": 6,
+        "pagina_pdf_fim": 8,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 4,
+        "citacao": "ID 88001002, pp. 1-4, PDF pp. 6-8",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "indeterminado",
+        "titulo": "Num. 88001000 - Pág. 1 Documento id 88001000",
+        "id_documento": "88001000",
+        "pagina_pdf_inicio": 9,
+        "pagina_pdf_fim": 9,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001000, p. 1, PDF p. 9",
+        "confianca": 0.0
+      },
+      {
+        "tipo": "réplica",
+        "titulo": "O autor apresenta réplica à contestação, em caráter exclusivamente",
+        "id_documento": "88001003",
+        "pagina_pdf_inicio": 10,
+        "pagina_pdf_fim": 11,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 2,
+        "citacao": "ID 88001003, pp. 1-2, PDF pp. 10-11",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "procuração",
+        "titulo": "PROCURAÇÃO",
+        "id_documento": "88001004",
+        "pagina_pdf_inicio": 12,
+        "pagina_pdf_fim": 12,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001004, p. 1, PDF p. 12",
+        "confianca": 0.97
+      },
+      {
+        "tipo": "decisão",
+        "titulo": "Decisão interlocutória fictícia. Defere-se a produção de prova",
+        "id_documento": "88001005",
+        "pagina_pdf_inicio": 13,
+        "pagina_pdf_fim": 13,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001005, p. 1, PDF p. 13",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "sentença",
+        "titulo": "Sentença fictícia. Julga-se procedente em parte o pedido de",
+        "id_documento": "88001006",
+        "pagina_pdf_inicio": 14,
+        "pagina_pdf_fim": 15,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001006, p. 1, PDF pp. 14-15",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "acórdão",
+        "titulo": "Acórdão fictício. Nega-se provimento ao recurso igualmente fictício.",
+        "id_documento": "88001007",
+        "pagina_pdf_inicio": 16,
+        "pagina_pdf_fim": 16,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001007, p. 1, PDF p. 16",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "intimação",
+        "titulo": "Intimação fictícia às partes do teor do acórdão, para fins de teste.",
+        "id_documento": "88001008",
+        "pagina_pdf_inicio": 17,
+        "pagina_pdf_fim": 17,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001008, p. 1, PDF p. 17",
+        "confianca": 1.0
+      },
+      {
+        "tipo": "certidão",
+        "titulo": "Certidão fictícia de trânsito em julgado, lavrada só para o exemplo.",
+        "id_documento": "88001009",
+        "pagina_pdf_inicio": 18,
+        "pagina_pdf_fim": 18,
+        "pagina_documento_inicio": 1,
+        "pagina_documento_fim": 1,
+        "citacao": "ID 88001009, p. 1, PDF p. 18",
+        "confianca": 1.0
+      }
+    ],
+    "avisos": [
+      "PDF p. 1 não traz identificação PJe (Num./ID).",
+      "PDF p. 2 não traz identificação PJe (Num./ID).",
+      "ID 88001000, p. 1, PDF p. 9 parece em branco (pouco ou nenhum texto). Se for digitalização, sugere-se OCR.",
+      "ID 88001003, p. 2, PDF p. 11 tem pouco texto extraível (36 caracteres). Sugere-se OCR.",
+      "ID 88001002: lacuna na paginação do documento (p. 3 ausente entre p. 1 e p. 4).",
+      "ID 88001006, p. 1 aparece mais de uma vez (PDF p. 14, PDF p. 15).",
+      "Conteúdo exatamente repetido em ID 88001006, p. 1, PDF p. 14, ID 88001006, p. 1, PDF p. 15.",
+      "Modo offline (--mock): este resumo não passou pela API do Grok.",
+      "O advogado sempre confere."
+    ]
+  },
+  "avisos": [
+    "O advogado sempre confere o PDF original e este relatório.",
+    "Atenção à LGPD: um processo integral contém dados pessoais. Rode a análise em ambiente controlado e só envie trechos à API do Grok se houver base legal e minimização adequadas.",
+    "PDF p. 1 não traz identificação PJe (Num./ID).",
+    "PDF p. 2 não traz identificação PJe (Num./ID).",
+    "ID 88001000, p. 1, PDF p. 9 parece em branco (pouco ou nenhum texto). Se for digitalização, sugere-se OCR.",
+    "ID 88001003, p. 2, PDF p. 11 tem pouco texto extraível (36 caracteres). Sugere-se OCR.",
+    "ID 88001002: lacuna na paginação do documento (p. 3 ausente entre p. 1 e p. 4).",
+    "ID 88001006, p. 1 aparece mais de uma vez (PDF p. 14, PDF p. 15).",
+    "Conteúdo exatamente repetido em ID 88001006, p. 1, PDF p. 14, ID 88001006, p. 1, PDF p. 15.",
+    "Modo offline (--mock): este resumo não passou pela API do Grok.",
+    "O advogado sempre confere."
+  ]
+}

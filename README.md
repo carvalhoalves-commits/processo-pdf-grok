@@ -118,6 +118,6 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-A CI do GitHub Actions roda o `pytest` em Python 3.11 e 3.13, offline, sem chave da API.
+Os testes rodam offline, sem chave da API. O arquivo `.github/workflows/ci.yml` (pytest em Python 3.11 e 3.13) está pronto no código local; publicá-lo no GitHub exige o escopo `workflow` na autorização do `gh`.
 
 Licença: [MIT](LICENSE). Autor: Rafael Carvalho-Alves.

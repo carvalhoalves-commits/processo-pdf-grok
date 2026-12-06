@@ -2,9 +2,9 @@
 """Extração do texto de cada página do PDF.
 
 Usa ``pypdf``. Se a página vier quase vazia e o ``pdftotext`` (poppler)
-estiver instalado, tenta essa ferramenta como alternativa. Páginas com
-pouco ou nenhum texto são marcadas como em branco ou ilegíveis (neste
-caso, sugere-se OCR).
+estiver instalado, tenta essa ferramenta. Com OCR habilitado (padrão
+``auto``, quando o Tesseract com idioma ``por`` está disponível), as
+páginas ainda vazias ou ilegíveis passam pelo Tesseract.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 from pathlib import Path
+from typing import Literal
 
 from pypdf import PdfReader
 
@@ -20,9 +21,13 @@ from .identificadores import (
     LIMIAR_ILEGIVEL,
     caracteres_uteis,
     extrair_identificadores,
+    fundir_identificadores,
     remover_rodape,
 )
 from .modelos import Pagina
+from .ocr import ocr_disponivel, ocr_pagina
+
+ModoOCR = Literal["auto", "sempre", "nunca"]
 
 
 def _pdftotext_pagina(caminho: Path, numero: int) -> str | None:
@@ -60,8 +65,16 @@ def _classificar_texto(texto_util: str) -> tuple[int, bool, bool]:
     return n, em_branco, ilegivel
 
 
-def _montar_pagina(numero: int, texto: str, origem: str) -> Pagina:
+def _montar_pagina(
+    numero: int,
+    texto: str,
+    origem: str,
+    *,
+    ids_extra=None,
+) -> Pagina:
     ids = extrair_identificadores(texto)
+    if ids_extra is not None:
+        ids = fundir_identificadores(ids, ids_extra)
     util = remover_rodape(texto)
     n, em_branco, ilegivel = _classificar_texto(util)
     return Pagina(
@@ -73,6 +86,7 @@ def _montar_pagina(numero: int, texto: str, origem: str) -> Pagina:
         folha=ids.folha,
         pagina_de=ids.pagina_de,
         assinado=ids.assinado,
+        rotulo_pje=ids.rotulo_pje,
         caracteres_uteis=n,
         origem=origem,
         em_branco=em_branco,
@@ -80,16 +94,37 @@ def _montar_pagina(numero: int, texto: str, origem: str) -> Pagina:
     )
 
 
-def extrair_paginas(caminho: str | Path) -> list[Pagina]:
-    """Lê o PDF e devolve uma lista de páginas com texto e IDs."""
+def _precisa_ocr(n_uteis: int, modo: ModoOCR, disponivel: bool) -> bool:
+    if modo == "nunca" or not disponivel:
+        return False
+    if modo == "sempre":
+        return True
+    return n_uteis < LIMIAR_ILEGIVEL
+
+
+def extrair_paginas(
+    caminho: str | Path,
+    *,
+    ocr: ModoOCR = "auto",
+) -> list[Pagina]:
+    """Lê o PDF e devolve uma lista de páginas com texto e IDs.
+
+    ``ocr``: ``auto`` (padrão) aplica OCR só em páginas com pouco texto,
+    se o Tesseract estiver disponível; ``sempre`` tenta em todas;
+    ``nunca`` desliga o OCR.
+    """
     caminho = Path(caminho)
     if not caminho.is_file():
         raise FileNotFoundError(f"Arquivo PDF não encontrado: {caminho}")
+    if ocr not in {"auto", "sempre", "nunca"}:
+        raise ValueError(f"Modo de OCR inválido: {ocr}")
+    disponivel = ocr_disponivel() if ocr != "nunca" else False
     leitor = PdfReader(str(caminho))
     paginas: list[Pagina] = []
     for indice, pagina_pdf in enumerate(leitor.pages, start=1):
         texto = pagina_pdf.extract_text() or ""
         origem = "pypdf"
+        ids_base = extrair_identificadores(texto)
         n_provisorio = caracteres_uteis(remover_rodape(texto))
         if n_provisorio < LIMIAR_ILEGIVEL:
             alternativo = _pdftotext_pagina(caminho, indice)
@@ -98,5 +133,19 @@ def extrair_paginas(caminho: str | Path) -> list[Pagina]:
             ) > n_provisorio:
                 texto = alternativo
                 origem = "pdftotext"
-        paginas.append(_montar_pagina(indice, texto, origem))
+                n_provisorio = caracteres_uteis(remover_rodape(texto))
+                ids_base = fundir_identificadores(
+                    extrair_identificadores(texto), ids_base
+                )
+        if _precisa_ocr(n_provisorio, ocr, disponivel):
+            obtido = ocr_pagina(caminho, indice)
+            if obtido is not None:
+                n_ocr = caracteres_uteis(remover_rodape(obtido))
+                if n_ocr > n_provisorio:
+                    texto = obtido
+                    origem = "ocr"
+                    ids_base = fundir_identificadores(
+                        extrair_identificadores(obtido), ids_base
+                    )
+        paginas.append(_montar_pagina(indice, texto, origem, ids_extra=ids_base))
     return paginas

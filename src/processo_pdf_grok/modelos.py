@@ -19,6 +19,7 @@ class Pagina:
     folha: int | None = None
     pagina_de: tuple[int, int] | None = None
     assinado: str | None = None
+    rotulo_pje: str | None = None
     caracteres_uteis: int = 0
     origem: str = "pypdf"
     em_branco: bool = False
@@ -75,6 +76,8 @@ class Peca:
     pagina_documento_inicio: int | None = None
     pagina_documento_fim: int | None = None
     assinado: str | None = None
+    confianca: float = 0.0
+    rotulo_pje: str | None = None
 
     def citacao(self) -> str:
         if self.pagina_pdf_inicio == self.pagina_pdf_fim:
@@ -125,6 +128,7 @@ class Relatorio:
                 "folha": pagina.folha,
                 "pagina_de": list(pagina.pagina_de) if pagina.pagina_de else None,
                 "assinado": pagina.assinado,
+                "rotulo_pje": pagina.rotulo_pje,
                 "caracteres_uteis": pagina.caracteres_uteis,
                 "origem": pagina.origem,
                 "em_branco": pagina.em_branco,

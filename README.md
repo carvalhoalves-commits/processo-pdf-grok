@@ -12,13 +12,13 @@ O método espelha o modo como o escritório analisa processos integrais em PDF (
 
 ## O que ela faz
 
-1. **Extrai o texto de cada página** com `pypdf`. Se a página vier quase vazia e o `pdftotext` (poppler) estiver instalado, tenta essa alternativa. Páginas sem texto ou com pouco texto são marcadas como em branco ou ilegíveis, com sugestão de OCR.
+1. **Extrai o texto de cada página** com `pypdf`. Se a página vier quase vazia e o `pdftotext` (poppler) estiver instalado, tenta essa alternativa. Com o Tesseract (idioma `por`) e o `pdftoppm` instalados, o OCR entra automaticamente nessas páginas (`--ocr` força a tentativa; `--sem-ocr` desliga). O relatório indica quais páginas passaram pelo OCR. Sem o Tesseract, o restante da ferramenta continua funcionando e as páginas ilegíveis são só apontadas.
 2. **Confere a paginação e os IDs do PJe.** Lê o rodapé típico `Num. 12345678 - Pág. 2` (o número é o ID do documento), além de `Documento id`, `Número do documento`, `ID 12345678`, `fls. 123` e `Página 3 de 10`. Aponta:
    - páginas em branco ou ilegíveis;
    - páginas sem identificação PJe (`Num.`/`ID`);
    - lacunas, duplicatas e folhas fora de ordem **dentro de cada ID**;
    - conteúdo exatamente repetido entre páginas.
-3. **Monta o índice das peças** por heurística (petição inicial, contestação, réplica, decisão, sentença, acórdão, intimação, certidão, procuração), com o ID do PJe e o intervalo de páginas do PDF e do documento.
+3. **Monta o índice das peças** com o ID do PJe, o intervalo de páginas e um grau de confiança. Usa o rótulo do rodapé do PJe (por exemplo, `Documento id … - Despacho`), títulos no começo da peça e palavras-chave ponderadas (petição inicial, contestação, réplica, decisão, despacho, sentença, acórdão, intimação, certidão, procuração, embargos de declaração, recurso, contrarrazões, laudo, ata de audiência, entre outras). Se a confiança for baixa, o tipo fica **indeterminado**, em vez de um chute. Com `--resumo` e a chave da API, o Grok pode refinar só as peças ainda indeterminadas.
 4. **Resume com a API do Grok** (opcional), em [saídas estruturadas](https://docs.x.ai/docs/guides/structured-outputs) (`response_format` com JSON Schema), citando ID e página em cada ponto. Há modo offline `--mock`, que não chama a API.
 
 A citação segue o padrão do escritório, por exemplo: `ID 88001001, p. 2, PDF p. 4` (ID do documento no PJe, página interna da peça e página do PDF).
@@ -86,10 +86,10 @@ Com `--json`, o mesmo conteúdo vem estruturado (páginas, verificação, índic
 ## Arquitetura
 
 ```
-PDF  →  extração (pypdf, com pdftotext se faltar texto)
-     →  identificadores PJe (Num./ID, Pág., fls., Página X de Y, assinatura)
+PDF  →  extração (pypdf, com pdftotext se faltar texto; OCR opcional com Tesseract)
+     →  identificadores PJe (Num./ID, Pág., Documento id + rótulo, fls., Página X de Y)
      →  verificação (lacunas, duplicatas, ordem, páginas em branco, conteúdo repetido)
-     →  índice heurístico das peças (um ID do PJe = uma peça)
+     →  índice das peças com confiança (rótulo PJe, título e palavras-chave)
      →  relatório em texto ou JSON
      →  [opcional] API do Grok (POST /v1/chat/completions,
          response_format json_schema, modelo XAI_MODEL)
@@ -101,11 +101,11 @@ Tratamento da API: tempo limite, novas tentativas em HTTP 429 e 5xx, erros claro
 
 ## Limites
 
-- PDFs só digitalizados (imagem, sem camada de texto) exigem OCR externo; a ferramenta apenas aponta a página e sugere o OCR.
-- A classificação das peças é heurística e pode errar o tipo; o ID e as páginas, quando o rodapé está legível, são os dados mais confiáveis.
-- O resumo do Grok pode falhar ou inventar detalhes: o prompt e o schema pedem citação de ID e página e proíbem inventar fatos, mas **o advogado sempre confere**.
+- O OCR é opcional e depende do Tesseract com o pacote `tesseract-ocr-por` e do `pdftoppm`. Em páginas já com texto, ele não roda (modo `auto`). Digitalizações ruins, carimbos ou tabelas ainda podem sair truncadas; o advogado confere o PDF.
+- A classificação das peças melhorou (rótulo do PJe, títulos e confiança, com `indeterminado` no lugar do chute), mas não é perfeita: peças atípicas, relatórios que mencionam várias espécies de ato e layouts sem título claro podem ficar indeterminadas ou, mais raramente, receber o tipo errado. O ID e as páginas, quando o rodapé está legível, continuam sendo os dados mais confiáveis.
+- O resumo do Grok só roda com `XAI_API_KEY`. Ele pode falhar ou inventar detalhes: o prompt e o schema pedem citação de ID e página e proíbem inventar fatos, mas **o advogado sempre confere**.
 - Processos muito longos não são enviados página a página à API: vai um inventário das peças, os achados da conferência e trechos das páginas principais.
-- Não há garantia de que todo export do PJe use o mesmo rodapé; padrões adicionais (`Documento id`, `fls.`, `Página X de Y`) são reconhecidos, mas layouts diferentes podem ficar sem ID.
+- Os rodapés mais comuns do PJe (`Num. … - Pág. …`, `Documento id`, `Número do documento`, `Pág.: X de Y`, `Pág. X/Y`) são reconhecidos, inclusive quando a linha `Num.` vem cortada. Outros layouts ainda podem ficar sem ID.
 
 ## LGPD e uso responsável
 
@@ -118,6 +118,6 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-Os testes rodam offline, sem chave da API. O arquivo `.github/workflows/ci.yml` (pytest em Python 3.11 e 3.13) está pronto no código local; publicá-lo no GitHub exige o escopo `workflow` na autorização do `gh`.
+A CI do GitHub Actions instala o Tesseract em português e roda o `pytest` em Python 3.11 e 3.13, offline, sem chave da API.
 
 Licença: [MIT](LICENSE). Autor: Rafael Carvalho-Alves.

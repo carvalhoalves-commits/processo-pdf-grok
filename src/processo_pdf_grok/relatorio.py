@@ -8,8 +8,8 @@ from pathlib import Path
 from typing import Any
 
 from .client import HttpGrokClient
-from .extracao import extrair_paginas
-from .indice import montar_indice
+from .extracao import ModoOCR, extrair_paginas
+from .indice import aplicar_indice_grok, montar_indice
 from .modelos import Relatorio
 from .resumo import resumo_mock, resumir_com_grok
 from .verificacao import verificar_paginas
@@ -28,13 +28,18 @@ def analisar(
     resumo: bool = False,
     mock: bool = False,
     cliente: Any | None = None,
+    ocr: ModoOCR = "auto",
 ) -> Relatorio:
     """Executa extração, conferência, índice e, se pedido, o resumo do Grok."""
     caminho = Path(caminho)
-    paginas = extrair_paginas(caminho)
+    paginas = extrair_paginas(caminho, ocr=ocr)
     verificacao = verificar_paginas(paginas)
     indice = montar_indice(paginas)
     avisos = [AVISO_PADRAO, AVISO_LGPD]
+    ocr_paginas = [p.pagina_pdf for p in paginas if p.origem == "ocr"]
+    if ocr_paginas:
+        lista = ", ".join(f"p. {n}" for n in ocr_paginas)
+        avisos.append(f"OCR (Tesseract, idioma por) aplicado nas páginas: {lista}.")
     carga_resumo = None
     if resumo or mock:
         if mock:
@@ -44,6 +49,7 @@ def analisar(
             carga_resumo = resumir_com_grok(
                 paginas, indice, verificacao, usado
             )
+            indice = aplicar_indice_grok(indice, carga_resumo)
         if isinstance(carga_resumo, dict):
             for aviso in carga_resumo.get("avisos") or []:
                 if aviso not in avisos:
@@ -71,6 +77,11 @@ def formatar_texto(relatorio: Relatorio) -> str:
         "formato «ID …, p. …, PDF p. …». O advogado sempre confere."
     )
     linhas.append("")
+    ocr_paginas = [p.pagina_pdf for p in relatorio.paginas if p.origem == "ocr"]
+    if ocr_paginas:
+        lista = ", ".join(f"p. {n}" for n in ocr_paginas)
+        linhas.append(f"OCR aplicado em {len(ocr_paginas)} página(s): {lista}.")
+        linhas.append("")
     linhas.append("1. VERIFICAÇÃO DE PÁGINAS")
     if relatorio.verificacao:
         for achado in relatorio.verificacao:
@@ -87,6 +98,10 @@ def formatar_texto(relatorio: Relatorio) -> str:
             linhas.append(f"- {peca.tipo.capitalize()} — {ident}; {peca.citacao()}")
             if peca.titulo and peca.titulo.lower() != peca.tipo:
                 linhas.append(f"  Título: {peca.titulo}")
+            if peca.confianca or peca.tipo == "indeterminado":
+                linhas.append(f"  Confiança: {peca.confianca:.2f}")
+            if peca.rotulo_pje:
+                linhas.append(f"  Rótulo PJe: {peca.rotulo_pje}")
             if peca.assinado:
                 linhas.append(f"  Assinado: {peca.assinado}")
     else:

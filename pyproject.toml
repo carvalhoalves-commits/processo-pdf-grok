@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "processo-pdf-grok"
-version = "0.1.0"
+version = "0.2.0"
 description = "Analisa processo integral em PDF: confere folhas e IDs do PJe, monta o índice das peças e pede à API do Grok um resumo com citações."
 readme = "README.md"
 license = { file = "LICENSE" }

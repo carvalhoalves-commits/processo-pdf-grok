@@ -46,6 +46,16 @@ def _parser() -> argparse.ArgumentParser:
         help="Gera o resumo offline, sem chamar a API (útil para testes).",
     )
     parser.add_argument(
+        "--ocr",
+        action="store_true",
+        help="Força o OCR (Tesseract, idioma por) nas páginas com pouco texto.",
+    )
+    parser.add_argument(
+        "--sem-ocr",
+        action="store_true",
+        help="Desliga o OCR, mesmo que o Tesseract esteja instalado.",
+    )
+    parser.add_argument(
         "--gerar-amostra",
         metavar="ARQUIVO",
         help="Gera um PDF de processo fictício (com lacuna e duplicata) e sai.",
@@ -71,10 +81,25 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     caminho = Path(args.pdf)
     try:
+        if args.sem_ocr:
+            modo_ocr = "nunca"
+        elif args.ocr:
+            modo_ocr = "auto"
+            from .ocr import ocr_disponivel
+
+            if not ocr_disponivel():
+                print(
+                    "aviso: --ocr pedido, mas o Tesseract (idioma por) ou o "
+                    "pdftoppm não está disponível; seguindo só com o texto do PDF.",
+                    file=sys.stderr,
+                )
+        else:
+            modo_ocr = "auto"
         relatorio = analisar(
             caminho,
             resumo=args.resumo or args.mock,
             mock=args.mock,
+            ocr=modo_ocr,
         )
     except FileNotFoundError as exc:
         print(f"erro: {exc}", file=sys.stderr)
